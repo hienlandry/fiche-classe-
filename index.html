@@ -1,0 +1,1036 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Fiche de classe EPS (en ligne)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Plan : bleu institutionnel + jaune d'action, comme les autres applis. Haut : saisie et résultat. Bas : liste qui se remplit.
+   Type : Space Grotesk pour titres et notes, Inter pour le reste. */
+:root{
+  --bg:#EEF2FA; --surface:#FFFFFF; --line:#D3DCEE; --fg:#14213D; --muted:#4A5878;
+  --blue:#0A3D91; --blue-fg:#FFFFFF; --yellow:#FFC929; --yellow-fg:#14213D;
+  --soft:#E3EBFA; --danger:#B3261E; --ok:#0A3D91; --scrim:rgba(10,20,45,.55);
+  --f-head:'Space Grotesk','Inter',system-ui,sans-serif; --f-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1526; --surface:#16213A; --line:#2B3A5E; --fg:#EAF0FF; --muted:#A9B6D6;
+  --blue:#2F66C9; --blue-fg:#FFFFFF; --yellow:#FFC929; --yellow-fg:#14213D;
+  --soft:#1E2C4D; --danger:#FF8A80; --ok:#9DBBFF; --scrim:rgba(0,0,0,.65); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0D1526; --surface:#16213A; --line:#2B3A5E; --fg:#EAF0FF; --muted:#A9B6D6;
+  --blue:#2F66C9; --blue-fg:#FFFFFF; --yellow:#FFC929; --yellow-fg:#14213D;
+  --soft:#1E2C4D; --danger:#FF8A80; --ok:#9DBBFF; --scrim:rgba(0,0,0,.65); color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4;margin:0;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+header{background:var(--blue);color:var(--blue-fg);margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  margin-top:calc(-1*env(safe-area-inset-top,0px));margin-bottom:1rem;
+  padding:calc(env(safe-area-inset-top,0px) + 1.1rem) max(16px,env(safe-area-inset-right,0px)) 1.1rem max(16px,env(safe-area-inset-left,0px))}
+header .in{max-width:720px;margin:0 auto}
+header h1{font-family:var(--f-head);font-size:1.5rem;line-height:1.15;margin:0;text-wrap:balance}
+header p{margin:.25rem 0 0;color:#D6E3FF;font-size:.95rem}
+h2{font-family:var(--f-head);font-size:1.05rem;margin:0 0 .7rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+label.f,.f{display:flex;flex-direction:column;gap:.3rem;font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;min-width:0}
+input,select{font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .7rem;min-height:48px;width:100%;min-width:0}
+input.big{font-size:1.25rem;font-weight:600}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:48px;padding:.55rem .9rem;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font-weight:600}
+button.primary{background:var(--yellow);color:var(--yellow-fg);border-color:var(--yellow)}
+button.blue{background:var(--blue);color:var(--blue-fg);border-color:var(--blue)}
+button.warn{color:var(--danger);border-color:var(--danger)}
+button[disabled]{opacity:.5;cursor:not-allowed}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--bg);color:var(--muted);min-height:48px}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--blue-fg)}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end;margin-top:.75rem}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.9rem}
+.out{background:var(--soft);border-radius:12px;padding:.6rem;min-height:84px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.15rem}
+.out span{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.out b{font-family:var(--f-head);font-size:2.4rem;line-height:1;color:var(--ok);font-variant-numeric:tabular-nums}
+.status{font-size:.9rem;color:var(--muted);margin:.6rem 0 0;min-height:1.3em}
+.status.good{color:var(--ok);font-weight:600}.status.bad{color:var(--danger);font-weight:600}
+.listhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.4rem}
+.count{font-size:.9rem;color:var(--muted)}
+#list{display:flex;flex-direction:column;gap:.55rem;margin-top:.8rem}
+.row{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.6rem .65rem;display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.4rem .5rem;align-items:center}
+.num{font-family:var(--f-head);font-weight:700;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.row input.name{min-height:42px;padding:.4rem .6rem;font-weight:600}
+.del{min-width:44px;min-height:44px;padding:.2rem;color:var(--danger);font-size:1.3rem;line-height:1}
+.meta{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;font-size:.9rem;color:var(--muted)}
+.meta .perf{font-weight:600;color:var(--fg)}
+.pill{background:var(--soft);color:var(--ok);font-family:var(--f-head);font-weight:700;border-radius:999px;padding:.1rem .6rem;font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:1.2rem .5rem;border:1.5px dashed var(--line);border-radius:12px}
+.foot{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.foot button{flex:1 1 200px}
+.note{font-size:.82rem;color:var(--muted);line-height:1.5}
+.hint{font-size:.85rem;color:var(--muted);margin:.5rem 0 0}
+.scrim{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:1rem max(16px,env(safe-area-inset-left,0px)) calc(1rem + env(safe-area-inset-bottom,0px))}
+.scrim[hidden]{display:none}
+.sheet{background:var(--surface);border-radius:16px;padding:1.2rem;width:100%;max-width:440px;display:flex;flex-direction:column;gap:.7rem}
+.sheet h3{font-family:var(--f-head);font-size:1.15rem;margin:0}
+.sheet p{margin:0;color:var(--muted);font-size:.92rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:.6rem 1rem;border-radius:999px;font-weight:600;font-size:.9rem;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}}
+#lstatus{background:#fff;border-bottom:1px solid #d5dcea;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;color:#1b2430}
+#lstatus button{background:none;border:1px solid #0b3a8f;color:#0b3a8f;border-radius:6px;padding:4px 8px;font-size:12px}
+#lock{position:fixed;inset:0;background:rgba(11,58,143,.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
+#lock .box{background:#fff;border-radius:14px;padding:20px;max-width:420px;width:100%;text-align:center;color:#1b2430}
+#lock h2{margin:0 0 8px;color:#0b3a8f;font-size:20px}
+#lock input{width:100%;padding:10px;border:1px solid #b9c4d8;border-radius:8px;font-size:16px;text-align:center;letter-spacing:2px;text-transform:uppercase;margin:10px 0}
+#lock .err{color:#c0282d;font-size:13px;min-height:18px}
+#lock .btn{width:100%;background:#ffc400;color:#1b2430;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:700;margin-top:6px}
+#lock .x{background:none;border:0;color:#0b3a8f;margin-top:8px;font-size:13px}
+@media print{#lstatus,#lock{display:none!important}}
+
+#lstatus{max-width:720px;margin:0 auto 1rem;border:1px solid #D3DCEE;border-radius:10px}
+
+#fpaste[hidden],#ficheMain[hidden],#calcMain[hidden]{display:none}
+#fpaste:not([hidden]){display:flex;flex-direction:column;gap:.7rem;margin-top:.8rem}
+#fstu{display:flex;flex-direction:column;gap:.55rem;margin-top:.8rem}
+.stu{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.6rem .65rem}
+.stu .sh{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:.5rem;align-items:center}
+.stu .nm{overflow-wrap:anywhere}
+.tag2{font-size:.75rem;font-weight:700;color:var(--muted)}
+.pf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-top:.5rem}
+.pf.n1{grid-template-columns:1fr}
+.pf input{min-height:44px;padding:.4rem .5rem;text-align:center;font-weight:600}
+.sr{margin-top:.4rem;font-size:.9rem;color:var(--muted);min-height:1.2em}
+details.card summary{cursor:pointer;min-height:32px}
+</style>
+
+<header><div class="in">
+  <h1>Fiche de classe EPS</h1>
+  <p>Saisissez les performances : la meilleure performance et la note sortent d'un clic.</p>
+</div></header>
+
+<div id="lstatus"><span id="stxt"></span><button id="sbtn" style="display:none">Entrer un code</button></div>
+<main class="wrap" id="calcMain" hidden>
+  <section class="card" aria-labelledby="h-saisie">
+    <h2 id="h-saisie">Saisie</h2>
+    <div class="ctl">
+      <label class="f" for="niveau">Niveau
+        <select id="niveau">
+          <option value="n1">Niveau I</option>
+          <option value="n2">Niveau II</option>
+          <option value="n3" selected>Niveau III</option>
+        </select>
+      </label>
+      <div class="f" id="sexgrp">Sexe
+        <div class="seg" role="group" aria-label="Sexe">
+          <button type="button" data-s="F" aria-pressed="true">Fille (F)</button>
+          <button type="button" data-s="M" aria-pressed="false">Garçon (M)</button>
+        </div>
+      </div>
+      <label class="f" for="classe">Classe
+        <select id="classe"></select>
+      </label>
+      <label class="f" for="epreuve">Épreuve
+        <select id="epreuve"></select>
+      </label>
+    </div>
+    <form class="entry" id="form" autocomplete="off">
+      <label class="f" for="perf"><span id="perflabel">Meilleure perf. (m)</span>
+        <input class="big" id="perf" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off">
+      </label>
+      <button class="primary" id="validate" type="submit">Valider</button>
+    </form>
+    <p class="hint" id="epinfo"></p>
+    <div class="results" aria-live="polite">
+      <div class="out"><span>Moyenne</span><b id="o-n">–</b></div>
+      <div class="out"><span>Moyenne pondérée</span><b id="o-w">–</b></div>
+    </div>
+    <p class="status" id="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-liste">
+    <div class="listhead">
+      <h2 id="h-liste" style="margin:0">Liste</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <label class="f" for="label" style="margin-top:.7rem">Nom de la liste (classe)
+      <input id="label" type="text" placeholder="ex. 1ère A" autocomplete="off">
+    </label>
+    <div id="list" aria-label="Élèves ajoutés"></div>
+    <div class="foot">
+      <button class="primary" id="finish" type="button">Valider la liste</button>
+      <button class="warn" id="clearall" type="button">Tout effacer</button>
+    </div>
+  </section>
+
+  <p class="note">Barèmes des Niveaux I, II et III. En dessous du minimum du barème, la note est 1. La moyenne pondérée est la moyenne multipliée par 2. Les noms sont fictifs (A, B, C…) et vous pouvez les modifier dans la liste. La liste reste sur cet appareil.</p>
+</main>
+<main class="wrap" id="ficheMain" hidden>
+  <section class="card" aria-labelledby="h-fiche">
+    <h2 id="h-fiche">Fiche de classe</h2>
+    <div class="ctl">
+      <label class="f">Classe<select id="fcls"></select></label>
+      <label class="f">Épreuve<select id="fep"></select></label>
+    </div>
+    <p class="hint" id="finfo"></p>
+    <p class="hint">Tapez les performances de chaque élève. Laissez vide un élève dispensé ou absent : il sera sauté. Vous pouvez aussi écrire « disp » ou « abs ».</p>
+  </section>
+  <details class="card"><summary><b>En-tête de la fiche</b></summary>
+    <div class="ctl" style="margin-top:.7rem">
+      <label class="f">Établissement<input id="fe_etab" type="text" autocomplete="off"></label>
+      <label class="f">Année scolaire<input id="fe_annee" type="text" autocomplete="off"></label>
+      <label class="f">Professeur<input id="fe_prof" type="text" autocomplete="off"></label>
+      <label class="f">Matière<input id="fe_matiere" type="text" autocomplete="off"></label>
+      <label class="f">Titre<input id="fe_titre" type="text" autocomplete="off"></label>
+    </div>
+  </details>
+  <details class="card"><summary><b>Mes listes de classes</b></summary>
+    <p class="hint">Les listes restent sur ce téléphone, jamais en ligne.</p>
+    <div class="foot">
+      <button type="button" class="blue" id="fimport">Importer mes listes</button>
+      <button type="button" id="fpastebtn">Ajouter une liste</button>
+      <button type="button" class="warn" id="fdel">Supprimer cette classe</button>
+    </div>
+    <input type="file" id="ffile" hidden>
+    <div id="fpaste" hidden>
+      <div class="ctl">
+        <label class="f">Nom de la classe<input id="fp_nom" type="text" autocomplete="off" placeholder="1ère A"></label>
+        <label class="f">Niveau<select id="fp_niv"><option value="n1">Niveau I</option><option value="n2">Niveau II</option><option value="n3" selected>Niveau III</option></select></label>
+        <label class="f">Classe<select id="fp_cl"></select></label>
+      </div>
+      <label class="f">Élèves (un par ligne : NOM Prénoms, puis F ou M)<textarea id="fp_txt" rows="6" style="font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:.65rem .7rem;width:100%"></textarea></label>
+      <button type="button" class="primary" id="fp_add">Ajouter cette classe</button>
+    </div>
+  </details>
+  <section class="card" aria-labelledby="h-eleves">
+    <div class="listhead"><h2 id="h-eleves">Élèves</h2><span class="count" id="fcount"></span></div>
+    <div id="fstu"></div>
+    <p class="status" id="fstatus" aria-live="polite"></p>
+    <div class="foot">
+      <button type="button" class="primary" id="fcalc">Donner les résultats</button>
+      <button type="button" class="blue" id="fword">Enregistrer en Word</button>
+      <button type="button" class="blue" id="fpdf">Enregistrer en PDF</button>
+      <button type="button" class="warn" id="fclear">Effacer ces performances</button>
+    </div>
+  </section>
+</main>
+
+
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgtitle">
+    <h3 id="dlgtitle">Enregistrer la liste en :</h3>
+    <p id="dlginfo"></p>
+    <button class="blue" id="doWord" type="button">Word (.docx)</button>
+    <button class="blue" id="doPdf" type="button">PDF</button>
+    <button id="dlgcancel" type="button">Annuler</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+/*LOGIC*/
+var D = {"n1": {"F": [{"k": "c60", "l": "Course 60 m", "t": "sec", "a": [8.2, 8.4, 8.6, 8.8, 9.0, 9.2, 9.4, 9.6, 9.8, 10.0, 10.2, 10.4, 10.6, 10.8, 11.0, 11.2, 11.4, 11.6, 11.8, 12.0, 12.2]}, {"k": "c40", "l": "Course 40 m", "t": "sec", "a": [6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 8.0, 8.1]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [4.1, 4.0, 3.8, 3.7, 3.6, 3.5, 3.3, 3.2, 3.0, 2.85, 2.7, 2.55, 2.45, 2.3, 2.2, 2.0, 1.95, 1.8, 1.7, 1.6, 1.5]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [8.5, 8.3, 8.0, 7.7, 7.4, 7.1, 6.9, 6.7, 6.6, 6.5, 6.45, 6.4, 6.35, 6.3, 6.25, 6.2, 6.15, 6.1, 6.05, 6.0, 5.95]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.33, 1.29, 1.26, 1.22, 1.18, 1.14, 1.1, 1.07, 1.03, 1.0, 0.96, 0.92, 0.89, 0.85, 0.83, 0.81, 0.78, 0.76, 0.72, 0.7, 0.69]}, {"k": "quint", "l": "Quintuple saut", "t": "m", "a": [12.2, 11.9, 11.6, 11.3, 11.0, 10.7, 10.4, 10.1, 9.8, 9.5, 9.2, 8.9, 8.6, 8.3, 8.0, 7.7, 7.5, 7.2, 7.0, 6.3, 5.5]}], "M": [{"k": "c60", "l": "Course 60 m", "t": "sec", "a": [7.9, 8.1, 8.2, 8.4, 8.6, 8.8, 9.0, 9.2, 9.4, 9.6, 9.8, 10.0, 10.2, 10.4, 10.6, 10.8, 11.0, 11.2, 11.4, 11.6, 11.8]}, {"k": "c40", "l": "Course 40 m", "t": "sec", "a": [5.9, 6.0, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.0, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [5.05, 4.95, 4.8, 4.7, 4.6, 4.45, 4.4, 4.15, 4.05, 3.85, 3.7, 3.55, 3.35, 3.2, 3.05, 2.85, 2.7, 2.6, 2.5, 2.45, 2.4]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [10.0, 9.9, 9.8, 9.6, 9.4, 9.2, 9.0, 8.8, 8.7, 8.6, 8.5, 8.4, 8.35, 8.3, 8.25, 8.2, 8.15, 8.1, 8.05, 7.8, 7.4]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.52, 1.49, 1.46, 1.42, 1.38, 1.33, 1.29, 1.24, 1.2, 1.15, 1.09, 1.04, 0.99, 0.93, 0.87, 0.85, 0.83, 0.8, 0.75, 0.7, 0.65]}, {"k": "quint", "l": "Quintuple saut", "t": "m", "a": [12.8, 12.5, 12.2, 11.9, 11.6, 11.3, 11.0, 10.7, 10.4, 10.1, 9.6, 9.5, 9.2, 8.9, 8.8, 8.3, 8.0, 7.7, 7.5, 7.3, 7.0]}]}, "n2": {"F": [{"k": "c80", "l": "Course 80 m", "t": "sec", "a": [11.9, 12.1, 12.3, 12.5, 12.7, 12.9, 13.1, 13.4, 13.7, 14.0, 14.3, 14.6, 14.9, 15.3, 15.6, 15.9, 16.2, 16.5, 16.8, 17.1, 17.4]}, {"k": "c800", "l": "Course 800 m", "t": "min", "a": [173, 175, 177, 180, 185, 190, 195, 200, 205, 210, 220, 230, 234, 235, 236, 237, 238, 239, 240, 241, 242]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [4.15, 4.0, 3.95, 3.85, 3.7, 3.55, 3.4, 3.2, 3.1, 3.0, 2.65, 2.6, 2.55, 2.5, 2.4, 2.3, 2.2, 2.1, 2.0, 1.95, 1.9]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [8.7, 8.5, 8.3, 8.0, 7.7, 7.4, 7.1, 6.9, 6.7, 6.6, 6.5, 6.45, 6.4, 6.35, 6.3, 6.25, 6.2, 6.15, 6.1, 6.05, 6.0]}, {"k": "poids", "l": "Lancer du poids 3 kg", "t": "m", "a": [8.1, 7.8, 7.4, 7.0, 6.6, 6.4, 6.0, 5.7, 5.5, 5.3, 5.1, 4.9, 4.8, 4.7, 4.5, 4.3, 4.0, 3.85, 3.5, 3.45, 3.4]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.42, 1.39, 1.36, 1.33, 1.3, 1.25, 1.2, 1.15, 1.1, 1.05, 1.0, 0.98, 0.95, 0.93, 0.9, 0.87, 0.85, 0.82, 0.8, 0.7, 0.6]}], "M": [{"k": "c80", "l": "Course 80 m", "t": "sec", "a": [10.2, 10.3, 10.5, 10.7, 10.9, 11.2, 11.5, 11.8, 12.0, 12.2, 12.3, 12.5, 12.7, 12.9, 13.1, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8]}, {"k": "c1000", "l": "Course 1000 m", "t": "min", "a": [195, 200, 205, 210, 215, 220, 222, 224, 226, 228, 230, 232, 234, 238, 243, 248, 252, 257, 262, 267, 272]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [4.95, 4.9, 4.8, 4.6, 4.4, 4.2, 4.1, 4.0, 3.85, 3.7, 3.6, 3.5, 3.45, 3.4, 3.35, 3.3, 3.2, 3.1, 3.0, 2.9, 2.8]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [10.8, 10.4, 10.0, 9.8, 9.6, 9.4, 9.2, 9.0, 8.8, 8.7, 8.6, 8.5, 8.4, 8.35, 8.3, 8.25, 8.2, 8.15, 8.1, 8.05, 7.8]}, {"k": "poids", "l": "Lancer du poids 4 kg", "t": "m", "a": [10.0, 9.6, 9.2, 8.8, 8.4, 8.0, 7.7, 7.3, 7.0, 6.7, 6.4, 6.1, 5.8, 5.5, 5.2, 4.9, 4.8, 4.6, 4.4, 4.2, 4.0]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.55, 1.5, 1.45, 1.4, 1.35, 1.3, 1.25, 1.2, 1.15, 1.1, 1.05, 1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55]}]}, "n3": {"F": [{"k": "c100", "l": "Course 100 m", "t": "sec", "a": [14.3, 14.6, 14.9, 15.1, 15.4, 15.6, 15.9, 16.1, 16.4, 16.7, 16.9, 17.0, 17.2, 17.4, 17.6, 17.8, 18.0, 18.3, 18.6, 18.9, 19.1, 19.3]}, {"k": "c1000", "l": "Course 1000 m", "t": "min", "a": [235, 240, 245, 250, 255, 260, 265, 270, 275, 280, 285, 290, 295, 300, 305, 310, 315, 320, 325, 330, 335, 340]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [4.3, 4.15, 4.0, 3.85, 3.7, 3.55, 3.45, 3.3, 3.15, 3.1, 3.05, 3.0, 2.95, 2.9, 2.85, 2.8, 2.75, 2.7, 2.65, 2.6, 2.4, 2.2]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [9.0, 8.8, 8.6, 8.4, 8.2, 8.0, 7.8, 7.6, 7.4, 7.2, 7.0, 6.8, 6.6, 6.55, 6.5, 6.45, 6.4, 6.35, 6.3, 6.25, 6.2, 6.15]}, {"k": "poids", "l": "Lancer du poids 4 kg", "t": "m", "a": [7.6, 7.3, 7.0, 6.7, 6.4, 6.1, 5.85, 5.6, 5.45, 5.25, 5.1, 4.9, 4.7, 4.6, 4.5, 4.4, 4.3, 4.2, 4.0, 3.8, 3.6, 3.4]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.45, 1.4, 1.36, 1.33, 1.3, 1.27, 1.24, 1.21, 1.18, 1.15, 1.1, 1.05, 1.0, 0.95, 0.9, 0.87, 0.85, 0.82, 0.8, 0.77, 0.75, 0.72]}], "M": [{"k": "c100", "l": "Course 100 m", "t": "sec", "a": [12.2, 12.4, 12.6, 12.8, 13.0, 13.2, 13.4, 13.6, 13.8, 14.0, 14.2, 14.4, 14.6, 14.8, 15.0, 15.2, 15.4, 15.6, 15.8, 16.0, 16.2, 16.4]}, {"k": "c1000", "l": "Course 1500 m", "t": "min", "a": [305, 310, 315, 320, 325, 330, 335, 340, 345, 350, 355, 360, 365, 370, 375, 380, 385, 390, 395, 400, 405, 410]}, {"k": "long", "l": "Saut en longueur", "t": "m", "a": [5.15, 5.0, 4.9, 4.8, 4.7, 4.6, 4.5, 4.4, 4.3, 4.2, 4.1, 4.0, 3.9, 3.8, 3.7, 3.6, 3.5, 3.4, 3.3, 3.2, 3.1, 3.0]}, {"k": "triple", "l": "Triple saut", "t": "m", "a": [11.3, 11.1, 10.8, 10.5, 10.3, 10.0, 9.7, 9.5, 9.3, 9.1, 9.0, 8.9, 8.8, 8.7, 8.5, 8.3, 8.1, 7.9, 7.7, 7.5, 7.3, 7.0]}, {"k": "poids", "l": "Lancer du poids 5 kg", "t": "m", "a": [10.7, 10.3, 9.9, 9.5, 9.1, 8.7, 8.4, 8.1, 7.8, 7.5, 7.3, 7.1, 6.9, 6.7, 6.5, 6.2, 5.9, 5.6, 5.3, 5.0, 4.7, 4.4]}, {"k": "haut", "l": "Saut en hauteur", "t": "m", "a": [1.65, 1.6, 1.55, 1.5, 1.45, 1.4, 1.35, 1.3, 1.25, 1.2, 1.15, 1.1, 1.05, 1.0, 0.95, 0.92, 0.9, 0.87, 0.85, 0.82, 0.8, 0.77]}]}};
+var AGES = { n1: ['5e', '6e'], n2: ['3e', '4e'], n3: ['Tle', '1ère', '2nde'] };
+var TITRE = { n1: 'Niveau I', n2: 'Niveau II', n3: 'Niveau III' };
+var ROM = { n1: 'I', n2: 'II', n3: 'III' };
+function kindOf(c) { return c.t === 'm' ? 'dist' : (c.t === 'min' ? 'min' : 'time'); }
+function epList(niv, sx) { return (D[niv] || D.n3)[sx === 'M' ? 'M' : 'F']; }
+function findEp(niv, sx, k) {
+  var a = epList(niv, sx);
+  for (var i = 0; i < a.length; i++) if (a[i].k === k) return a[i];
+  return null;
+}
+function noteOf(arr, perf, off, lower) {
+  var r = -1;
+  for (var i = 0; i < arr.length; i++) { if (lower ? perf <= arr[i] + 1e-9 : perf >= arr[i] - 1e-9) { r = i; break; } }
+  if (r < 0) return 1;
+  return Math.max(1, Math.min(20, 20 - (r - off)));
+}
+function parsePerf(txt, kind) {
+  var raw = String(txt == null ? '' : txt).trim();
+  if (raw === '') return { empty: true };
+  if (kind === 'min') {
+    var m = raw.match(/^(\d{1,2})\s*(?:'|’|′|:|\.|,|mn|min|m)\s*(\d{1,2})\s*(?:"|”|″|''|s)?$/i);
+    if (!m || +m[2] > 59) return { bad: true };
+    return { v: +m[1] * 60 + +m[2] };
+  }
+  var s = raw.replace(/["”″’′']{1,2}/g, '.').replace(',', '.').replace(/\.$/, '');
+  if (!/^\d+(\.\d+)?$/.test(s)) return { bad: true };
+  return { v: parseFloat(s) };
+}
+function shortOf(c) { var k = kindOf(c); return k === 'time' ? 'Meilleur temps (s)' : (k === 'min' ? "Meilleur temps (min'sec)" : 'Meilleure perf. (m)'); }
+function phOf(c) { var k = kindOf(c); return k === 'time' ? '12,4' : (k === 'min' ? "5'10" : '4,50'); }
+function infoOf(c) {
+  var k = kindOf(c);
+  if (k === 'time') return c.l + ' : temps en secondes, par exemple 12,4 ou 12"4.';
+  if (k === 'min') return c.l + " : temps en minutes et secondes, par exemple 5'10 ou 5:10.";
+  return c.l + ' : distance en mètres.';
+}
+// Noms fictifs : A à Z, puis A2 à Z2, A3 à Z3…
+function fakeName(i) { var l = String.fromCharCode(65 + i % 26), r = Math.floor(i / 26); return r === 0 ? l : l + (r + 1); }
+function subLine(list) {
+  if (!list.length) return '';
+  var v = list[0].v, c = list[0].c, sameV = true, sameC = true;
+  list.forEach(function (e) { if (e.v !== v) sameV = false; if (e.c !== c) sameC = false; });
+  if (!sameV) return '';
+  return TITRE[v] + (sameC ? ' · ' + c : '');
+}
+/*END LOGIC*/
+
+/*EXPORT*/
+function crcTable() {
+  var t = [], c, n, k;
+  for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); t[n] = c >>> 0; }
+  return t;
+}
+var CRC = crcTable();
+function crc32(b) { var c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function le(n, bytes) { var a = []; for (var i = 0; i < bytes; i++) a.push((n >>> (8 * i)) & 255); return a; }
+function makeZip(files) {
+  var enc = new TextEncoder(), out = [], central = [], offset = 0;
+  files.forEach(function (f) {
+    var name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    var local = [].concat(le(0x04034b50, 4), le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x5821, 2), le(crc, 4), le(data.length, 4), le(data.length, 4), le(name.length, 2), le(0, 2));
+    out.push(Uint8Array.from(local), name, data);
+    central.push(Uint8Array.from([].concat(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x5821, 2), le(crc, 4), le(data.length, 4), le(data.length, 4), le(name.length, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(offset, 4))), name);
+    offset += local.length + name.length + data.length;
+  });
+  var cdSize = 0; central.forEach(function (p) { cdSize += p.length; });
+  var end = Uint8Array.from([].concat(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdSize, 4), le(offset, 4), le(0, 2)));
+  var parts = out.concat(central, [end]), total = 0; parts.forEach(function (p) { total += p.length; });
+  var res = new Uint8Array(total), pos = 0; parts.forEach(function (p) { res.set(p, pos); pos += p.length; });
+  return res;
+}
+function xesc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+var HEAD = ['N°', 'Nom et prénom(s)', 'Sexe', 'Épreuve', 'Performance', 'Moyenne', 'Moyenne pondérée'];
+function exportRows(list) {
+  return list.map(function (e, i) { return [String(i + 1), e.name, e.s, e.el, e.p, String(e.n), String(e.w)]; });
+}
+function docxBytes(list, label) {
+  var W = [520, 2100, 640, 2000, 1400, 1200, 1778];
+  function para(text, o) {
+    o = o || {};
+    return '<w:p><w:pPr><w:spacing w:before="0" w:after="' + (o.after == null ? 60 : o.after) + '"/><w:jc w:val="' + (o.center ? 'center' : 'left') + '"/></w:pPr>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (o.bold ? '<w:b/>' : '') + '<w:sz w:val="' + (o.size || 22) + '"/></w:rPr><w:t xml:space="preserve">' + xesc(text) + '</w:t></w:r></w:p>';
+  }
+  function cell(text, i, head) {
+    return '<w:tc><w:tcPr><w:tcW w:w="' + W[i] + '" w:type="dxa"/>' + (head ? '<w:shd w:val="clear" w:color="auto" w:fill="D9E2F3"/>' : '') + '<w:vAlign w:val="center"/></w:tcPr>' +
+      para(text, { center: i !== 1, bold: head, size: 20, after: 0 }) + '</w:tc>';
+  }
+  var rows = '<w:tr><w:trPr><w:tblHeader/></w:trPr>' + HEAD.map(function (h, i) { return cell(h, i, true); }).join('') + '</w:tr>';
+  exportRows(list).forEach(function (r) { rows += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + r.map(function (t, i) { return cell(t, i, false); }).join('') + '</w:tr>'; });
+  var b = '<w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="808080"/>';
+  var tbl = '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>' + b + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+    W.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>' + rows + '</w:tbl>';
+  var sub = subLine(list);
+  var body = para("LISTE DES NOTES D'EPS", { bold: true, center: true, size: 28, after: 120 }) +
+    (sub ? para(sub, { center: true, after: 120 }) : '') +
+    (label ? para('Classe : ' + label, { bold: true, after: 160 }) : '') + tbl +
+    '<w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+  var enc = new TextEncoder();
+  var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '</w:body></w:document>';
+  var types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  return makeZip([
+    { name: '[Content_Types].xml', data: enc.encode(types) },
+    { name: '_rels/.rels', data: enc.encode(rels) },
+    { name: 'word/document.xml', data: enc.encode(doc) }
+  ]);
+}
+function pesc(s) {
+  var o = '';
+  for (var i = 0; i < s.length; i++) {
+    var c = s.charCodeAt(i);
+    if (c === 40) o += '\\('; else if (c === 41) o += '\\)'; else if (c === 92) o += '\\\\';
+    else if (c >= 32 && c <= 126) o += s.charAt(i);
+    else if (c < 256) o += '\\' + ('00' + c.toString(8)).slice(-3);
+    else if (c === 0x2019 || c === 0x2032) o += "'";
+    else if (c === 0x201D || c === 0x2033) o += '"';
+    else if (c === 0xB7) o += '\\267';
+    else o += '?';
+  }
+  return o;
+}
+function pdfBytes(list, label) {
+  var PW = 595, PH = 842, M = 40, RH = 22, COLS = [26, 118, 32, 112, 70, 58, 99];
+  var rows = exportRows(list), pages = [], first = true, idx = 0;
+  function cut(t, w) { var max = Math.floor(w / 5.3); return t.length > max ? t.slice(0, max - 1) + '.' : t; }
+  function rowOps(y, cells, head) {
+    var ops = '', x = M;
+    if (head) ops += '0.85 0.89 0.95 rg ' + M + ' ' + (y - RH) + ' ' + (COLS.reduce(function (a, b) { return a + b; }, 0)) + ' ' + RH + ' re f 0 g\n';
+    cells.forEach(function (t, i) {
+      ops += '0.5 w 0.5 G ' + x + ' ' + (y - RH) + ' ' + COLS[i] + ' ' + RH + ' re S\n';
+      var txt = cut(t, COLS[i] + (head ? 8 : 0)), tw = txt.length * (head ? 5.4 : 5.0), tx = i === 1 ? x + 5 : x + Math.max(3, (COLS[i] - tw) / 2);
+      ops += 'BT /' + (head ? 'F2' : 'F1') + (head ? ' 9 Tf ' : ' 10 Tf ') + tx.toFixed(1) + ' ' + (y - RH + 7) + ' Td (' + pesc(txt) + ') Tj ET\n';
+      x += COLS[i];
+    });
+    return ops;
+  }
+  while (first || idx < rows.length) {
+    var ops = '', y = PH - M;
+    if (first) {
+      var title = "LISTE DES NOTES D'EPS", sub = subLine(list);
+      ops += 'BT /F2 15 Tf ' + ((PW - title.length * 8.2) / 2).toFixed(1) + ' ' + (y - 12) + ' Td (' + pesc(title) + ') Tj ET\n';
+      y -= 34;
+      if (sub) { ops += 'BT /F1 11 Tf ' + M + ' ' + (y - 10) + ' Td (' + pesc(sub) + ') Tj ET\n'; y -= 22; }
+      if (label) { ops += 'BT /F2 11 Tf ' + M + ' ' + (y - 10) + ' Td (' + pesc('Classe : ' + label) + ') Tj ET\n'; y -= 26; }
+      first = false;
+    }
+    ops += rowOps(y, HEAD, true); y -= RH;
+    while (idx < rows.length && y - RH >= M) { ops += rowOps(y, rows[idx], false); y -= RH; idx++; }
+    pages.push(ops);
+    if (idx >= rows.length) break;
+  }
+  var objs = [], n = 0;
+  function add(s) { objs.push(s); return ++n; }
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  var kids = [];
+  pages.forEach(function (ops) {
+    var cid = n + 2;
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cid + ' 0 R >>'));
+    add('<< /Length ' + ops.length + ' >>\nstream\n' + ops + 'endstream');
+  });
+  objs[1] = '<< /Type /Pages /Kids [' + kids.map(function (k) { return k + ' 0 R'; }).join(' ') + '] /Count ' + kids.length + ' >>';
+  var out = '%PDF-1.4\n', offs = [];
+  objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  var xr = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  offs.forEach(function (o) { out += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+  out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+  var b = new Uint8Array(out.length);
+  for (var i = 0; i < out.length; i++) b[i] = out.charCodeAt(i) & 255;
+  return b;
+}
+/*END EXPORT*/
+
+var KEY = 'fiche-eps-inactif-v1';
+var state = { niveau: 'n3', sexe: 'F', classe: '1', epreuve: 'poids', label: '', list: [] };
+var lastAdded = false;
+var $ = function (id) { return document.getElementById(id); };
+
+function load() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.list) && D[s.niveau]) {
+        s.list = s.list.filter(function (e) { return e && e.el && D[e.v] && typeof e.n === 'number'; });
+        state = s;
+      }
+    }
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+var toastTimer;
+function toast(msg, ms) {
+  var t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, ms || 2400);
+}
+
+function setSex(s) {
+  state.sexe = s;
+  document.querySelectorAll('#sexgrp button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === s ? 'true' : 'false'); });
+}
+function fillClasse() {
+  var a = AGES[state.niveau];
+  var idx = +state.classe;
+  if (!(idx >= 0 && idx < a.length)) idx = state.niveau === 'n3' ? 1 : 0;
+  state.classe = String(idx);
+  $('classe').innerHTML = a.map(function (x, i) { return '<option value="' + i + '">' + x + '</option>'; }).join('');
+  $('classe').value = state.classe;
+}
+function fillEpreuve() {
+  var a = epList(state.niveau, state.sexe);
+  if (!findEp(state.niveau, state.sexe, state.epreuve)) {
+    state.epreuve = findEp(state.niveau, state.sexe, 'poids') ? 'poids' : a[0].k;
+  }
+  $('epreuve').innerHTML = a.map(function (c) { return '<option value="' + c.k + '">' + c.l + '</option>'; }).join('');
+  $('epreuve').value = state.epreuve;
+}
+function curEp() { return findEp(state.niveau, state.sexe, state.epreuve); }
+function applyEpreuve() {
+  var c = curEp(), k = kindOf(c);
+  $('perflabel').textContent = shortOf(c);
+  $('perf').placeholder = phOf(c);
+  $('perf').inputMode = k === 'min' ? 'text' : 'decimal';
+  $('epinfo').textContent = infoOf(c);
+}
+function current() {
+  var c = curEp(), k = kindOf(c), p = parsePerf($('perf').value, k);
+  if (p.empty) return { st: 'empty' };
+  if (p.bad) return { st: 'bad' };
+  var n = noteOf(c.a, p.v, +state.classe, k !== 'dist');
+  return { st: 'ok', n: n, w: n * 2 };
+}
+function showCurrent() {
+  var c = current(), st = $('status');
+  $('o-n').textContent = c.st === 'ok' ? c.n : '–';
+  $('o-w').textContent = c.st === 'ok' ? c.w : '–';
+  st.className = 'status';
+  if (c.st === 'bad') { st.textContent = kindOf(curEp()) === 'min' ? "Écrivez le temps comme 5'10 ou 5:10." : 'Écrivez un nombre, par exemple 7,5.'; st.classList.add('bad'); }
+  else st.textContent = c.st === 'ok' ? 'Touchez Valider pour ajouter à la liste.' : '';
+}
+
+function renderList() {
+  var host = $('list'); host.innerHTML = '';
+  var n = state.list.length;
+  $('count').textContent = n ? n + ' élève' + (n > 1 ? 's' : '') : '';
+  $('finish').disabled = !n; $('clearall').disabled = !n;
+  if (!n) {
+    var d = document.createElement('div'); d.className = 'empty';
+    d.textContent = 'La liste est vide. Chaque performance validée en haut s\'ajoute ici.';
+    host.appendChild(d); return;
+  }
+  state.list.forEach(function (e, i) {
+    var el = document.createElement('div'); el.className = 'row'; el.dataset.i = i;
+    el.innerHTML = '<div class="num"></div><input class="name" type="text" aria-label="Nom et prénom(s)" autocomplete="off">' +
+      '<button type="button" class="del" aria-label="Supprimer cette ligne">×</button>' +
+      '<div class="meta"><span class="sx"></span><span class="ep"></span><span class="perf"></span><span>Moy. <span class="pill pn"></span></span><span>Pond. <span class="pill pw"></span></span></div>';
+    el.querySelector('.num').textContent = i + 1;
+    el.querySelector('.name').value = e.name;
+    el.querySelector('.sx').textContent = e.s === 'F' ? 'Fille' : 'Garçon';
+    el.querySelector('.ep').textContent = e.el + ' · Niv. ' + ROM[e.v] + ' · ' + e.c;
+    el.querySelector('.perf').textContent = e.p;
+    el.querySelector('.pn').textContent = e.n;
+    el.querySelector('.pw').textContent = e.w;
+    host.appendChild(el);
+  });
+}
+
+$('list').addEventListener('input', function (ev) {
+  var el = ev.target.closest('.row'); if (!el || !ev.target.classList.contains('name')) return;
+  state.list[+el.dataset.i].name = ev.target.value; save();
+});
+$('list').addEventListener('click', function (ev) {
+  if (!ev.target.closest('.del')) return;
+  var el = ev.target.closest('.row'); state.list.splice(+el.dataset.i, 1); save(); renderList(); toast('Ligne supprimée');
+});
+
+function refreshAll() { fillClasse(); fillEpreuve(); applyEpreuve(); $('perf').value = ''; showCurrent(); }
+document.querySelectorAll('#sexgrp button').forEach(function (b) {
+  b.addEventListener('click', function () { setSex(b.dataset.s); fillEpreuve(); applyEpreuve(); $('perf').value = ''; save(); showCurrent(); });
+});
+$('niveau').addEventListener('change', function () { state.niveau = $('niveau').value; state.classe = state.niveau === 'n3' ? '1' : '0'; refreshAll(); save(); });
+$('classe').addEventListener('change', function () { state.classe = $('classe').value; save(); showCurrent(); });
+$('epreuve').addEventListener('change', function () { state.epreuve = $('epreuve').value; save(); applyEpreuve(); $('perf').value = ''; showCurrent(); });
+$('perf').addEventListener('input', showCurrent);
+$('label').addEventListener('input', function () { state.label = $('label').value; save(); });
+
+$('form').addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  var c = current();
+  if (c.st === 'empty') { toast('Saisissez une performance'); $('perf').focus(); return; }
+  if (c.st === 'bad') { toast('Performance non valide'); $('perf').focus(); return; }
+  var ep = curEp(), raw = $('perf').value.trim();
+  var disp = kindOf(ep) === 'min' ? raw : raw.replace('.', ',');
+  state.list.push({ name: fakeName(state.list.length), s: state.sexe, v: state.niveau, c: AGES[state.niveau][+state.classe], e: ep.k, el: ep.l, p: disp, n: c.n, w: c.w });
+  save(); renderList();
+  $('o-n').textContent = c.n; $('o-w').textContent = c.w;
+  var st = $('status'); st.className = 'status good'; st.textContent = 'Ajouté à la liste : n° ' + state.list.length + '.';
+  $('perf').value = ''; $('perf').focus();
+});
+
+function twoTap(btn, label, action) {
+  var armed = false, timer, orig = btn.textContent;
+  btn.addEventListener('click', function () {
+    if (!armed) { armed = true; btn.textContent = label; timer = setTimeout(function () { armed = false; btn.textContent = orig; }, 3000); return; }
+    clearTimeout(timer); armed = false; btn.textContent = orig; action();
+  });
+}
+twoTap($('clearall'), 'Confirmer : tout effacer', function () { state.list = []; save(); renderList(); toast('Liste effacée'); });
+
+function openDlg() {
+  $('dlginfo').textContent = state.list.length + ' ligne' + (state.list.length > 1 ? 's' : '') + (state.label ? ' · ' + state.label : '') + '. Le fichier sera prêt à imprimer.';
+  $('scrim').hidden = false; $('doWord').focus();
+}
+function closeDlg() { $('scrim').hidden = true; }
+$('finish').addEventListener('click', function () { if (state.list.length) openDlg(); });
+$('dlgcancel').addEventListener('click', closeDlg);
+$('scrim').addEventListener('click', function (ev) { if (ev.target === $('scrim')) closeDlg(); });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('scrim').hidden) closeDlg(); });
+
+var dl = null;
+try { if (window.claude && window.claude.use) window.claude.use('downloads').then(function (d) { dl = d; }, function () {}); } catch (e) {}
+
+function fileName(ext) {
+  var base = 'Liste notes EPS' + (state.label ? ' ' + state.label : '');
+  base = base.replace(/[^0-9A-Za-zÀ-ſ _.-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return base + '.' + ext;
+}
+async function deliver(bytes, name, mime) {
+  if (dl) {
+    try { await dl.save({ filename: name, data: bytes }); toast('Fichier enregistré : ' + name, 3200); closeDlg(); return; }
+    catch (e) {
+      if (e && e.code === 'declined') { toast('Enregistrement annulé'); return; }
+      if (e && e.code === 'host_unavailable') { toast("Ouvrez la page dans un navigateur pour enregistrer le fichier.", 4500); return; }
+    }
+  }
+  try {
+    var url = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast('Fichier prêt : ' + name, 3200); closeDlg();
+  } catch (e) { toast("L'enregistrement a échoué. Ouvrez la page dans un navigateur.", 4500); }
+}
+$('doWord').addEventListener('click', function () {
+  deliver(docxBytes(state.list, state.label.trim()), fileName('docx'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+});
+$('doPdf').addEventListener('click', function () {
+  deliver(pdfBytes(state.list, state.label.trim()), fileName('pdf'), 'application/pdf');
+});
+
+load();
+setSex(state.sexe);
+$('niveau').value = state.niveau; $('label').value = state.label || '';
+fillClasse(); fillEpreuve();
+applyEpreuve(); showCurrent(); renderList();
+
+/*FICHE*/
+var KF = 'eps-fiche-seule-v1';
+var FS = { classes: [], entete: { etab: '', annee: '', prof: '', matiere: 'EPS', titre: 'RELEVÉ DES PERFORMANCES ET NOTES' }, perfs: {}, cur: { cls: '', ep: 0 } };
+
+function fValid(c) {
+  if (!c || typeof c.nom !== 'string' || typeof c.id !== 'string' || !D[c.niveau] || !Array.isArray(c.eleves)) return false;
+  if (!(+c.classe >= 0 && +c.classe < AGES[c.niveau].length)) return false;
+  return c.eleves.every(function (e) { return Array.isArray(e) && typeof e[0] === 'string' && (e[1] === 'F' || e[1] === 'M'); });
+}
+function fLoad() {
+  try {
+    var raw = localStorage.getItem(KF);
+    if (raw) {
+      var s = JSON.parse(raw);
+      if (s && Array.isArray(s.classes)) {
+        FS.classes = s.classes.filter(fValid);
+        for (var k in (s.entete || {})) if (typeof s.entete[k] === 'string') FS.entete[k] = s.entete[k];
+        FS.perfs = s.perfs || {};
+        FS.cur = s.cur || FS.cur;
+      }
+    }
+  } catch (e) {}
+}
+function fSave() { try { localStorage.setItem(KF, JSON.stringify(FS)); } catch (e) {} }
+
+function fCls() {
+  for (var i = 0; i < FS.classes.length; i++) if (FS.classes[i].id === FS.cur.cls) return FS.classes[i];
+  return FS.classes[0] || null;
+}
+function fGroups(niv) {
+  var F = epList(niv, 'F'), M = epList(niv, 'M'), out = [];
+  for (var i = 0; i < F.length; i++) out.push({ label: F[i].l === M[i].l ? F[i].l : F[i].l + ' / ' + M[i].l, F: F[i], M: M[i] });
+  return out;
+}
+function fN() { var c = fCls(); if (!c) return 3; var g = fGroups(c.niveau)[+FS.cur.ep]; return g && kindOf(g.F) === 'dist' ? 3 : 1; }
+function fKey() { var c = fCls(); return c ? c.id + '|' + (+FS.cur.ep || 0) : ''; }
+
+function fFill() {
+  var cls = fCls();
+  $('fcls').innerHTML = FS.classes.map(function (c) { return '<option value="' + c.id + '">' + xesc(c.nom) + ' (' + c.eleves.length + ')</option>'; }).join('');
+  if (cls) { FS.cur.cls = cls.id; $('fcls').value = cls.id; }
+  var g = cls ? fGroups(cls.niveau) : [];
+  if (!(FS.cur.ep >= 0 && FS.cur.ep < g.length)) FS.cur.ep = 0;
+  $('fep').innerHTML = g.map(function (x, i) { return '<option value="' + i + '">' + xesc(x.label) + '</option>'; }).join('');
+  $('fep').value = String(FS.cur.ep);
+  $('finfo').textContent = cls ? TITRE[cls.niveau] + ' · ' + AGES[cls.niveau][+cls.classe] : '';
+  ['etab', 'annee', 'prof', 'matiere', 'titre'].forEach(function (k) { $('fe_' + k).value = FS.entete[k] || ''; });
+}
+
+function fSetBtns(on) { $('fcalc').disabled = !on; $('fword').disabled = !on; $('fpdf').disabled = !on; $('fclear').disabled = !on; $('fdel').disabled = !on; }
+
+function fRender() {
+  var host = $('fstu'), cls = fCls();
+  host.innerHTML = '';
+  $('fstatus').textContent = ''; $('fstatus').className = 'status';
+  if (!cls) {
+    host.innerHTML = '<div class="empty">Aucune classe pour le moment. Ouvrez « Mes listes de classes » ci-dessus, puis importez votre fichier ou ajoutez une liste.</div>';
+    $('fcount').textContent = ''; fSetBtns(false); return;
+  }
+  fSetBtns(true);
+  var key = fKey(), P = FS.perfs[key] || {}, g = fGroups(cls.niveau)[+FS.cur.ep];
+  $('fcount').textContent = cls.eleves.length + ' élèves';
+  cls.eleves.forEach(function (e, i) {
+    var el = document.createElement('div'); el.className = 'stu'; el.dataset.i = i;
+    el.innerHTML = '<div class="sh"><span class="num"></span><b class="nm"></b><span class="tag2"></span></div><div class="pf"></div><div class="sr"></div>';
+    el.querySelector('.num').textContent = i + 1;
+    el.querySelector('.nm').textContent = e[0];
+    el.querySelector('.tag2').textContent = e[1] === 'F' ? 'Fille' : 'Garçon';
+    var pf = el.querySelector('.pf'), pv = P[i] || ['', '', ''], kind = kindOf(g[e[1]]);
+    var nt = fN(); pf.className = 'pf n' + nt;
+    for (var k = 0; k < nt; k++) {
+      var inp = document.createElement('input');
+      inp.type = 'text'; inp.autocomplete = 'off'; inp.placeholder = nt === 1 ? 'Performance' : 'Perf. ' + (k + 1);
+      inp.inputMode = kind === 'min' ? 'text' : 'decimal';
+      inp.setAttribute('aria-label', 'Performance ' + (nt === 1 ? '' : (k + 1) + ' ') + 'de ' + e[0]);
+      inp.dataset.k = k; inp.value = pv[k] || '';
+      pf.appendChild(inp);
+    }
+    host.appendChild(el);
+  });
+}
+
+$('fstu').addEventListener('input', function (ev) {
+  var inp = ev.target, el = inp.closest('.stu'); if (!el || inp.dataset.k == null) return;
+  var key = fKey(), i = +el.dataset.i;
+  if (!FS.perfs[key]) FS.perfs[key] = {};
+  if (!FS.perfs[key][i]) FS.perfs[key][i] = ['', '', ''];
+  FS.perfs[key][i][+inp.dataset.k] = inp.value;
+  el.querySelector('.sr').textContent = '';
+  fSave();
+});
+
+function fCalcRow(cls, i) {
+  var g = fGroups(cls.niveau)[+FS.cur.ep], sx = cls.eleves[i][1], ep = g[sx], kind = kindOf(ep);
+  var P = (FS.perfs[fKey()] || {})[i] || ['', '', ''];
+  var raws = P.slice(0, fN()).map(function (x) { return String(x || '').trim(); }).filter(function (x) { return x !== ''; });
+  if (!raws.length) return { st: 'none' };
+  if (/^[a-z]/i.test(raws[0])) {
+    var c = raws[0].charAt(0).toLowerCase();
+    if (c === 'd') return { st: 'flag', txt: 'Dispensé' };
+    if (c === 'a') return { st: 'flag', txt: 'Absent' };
+    if (c === 'm') return { st: 'flag', txt: 'Malade' };
+    return { st: 'bad' };
+  }
+  var best = null;
+  for (var k = 0; k < raws.length; k++) {
+    var p = parsePerf(raws[k], kind);
+    if (p.bad || p.empty) return { st: 'bad' };
+    if (best === null || (kind === 'dist' ? p.v > best.v : p.v < best.v)) best = { v: p.v, raw: raws[k] };
+  }
+  var disp = kind === 'min' ? best.raw : best.raw.replace('.', ',');
+  return { st: 'ok', best: disp, note: noteOf(ep.a, best.v, +cls.classe, kind !== 'dist') };
+}
+
+function fCalcAll(show) {
+  var cls = fCls(); if (!cls) return null;
+  var rows = [], ok = 0, none = 0, flag = 0, bad = 0;
+  cls.eleves.forEach(function (e, i) {
+    var r = fCalcRow(cls, i); rows.push(r);
+    if (r.st === 'ok') ok++; else if (r.st === 'none') none++; else if (r.st === 'flag') flag++; else bad++;
+    if (show) {
+      var el = $('fstu').children[i]; if (!el) return;
+      var sr = el.querySelector('.sr');
+      if (r.st === 'ok') sr.innerHTML = 'Meilleure : <b></b> · Note <span class="pill"></span>', sr.querySelector('b').textContent = r.best, sr.querySelector('.pill').textContent = r.note;
+      else if (r.st === 'flag') sr.textContent = r.txt;
+      else if (r.st === 'bad') sr.innerHTML = '<span style="color:var(--danger);font-weight:600">Performance non valide</span>';
+      else sr.textContent = '–';
+    }
+  });
+  if (show) {
+    var st = $('fstatus');
+    st.className = 'status ' + (bad ? 'bad' : 'good');
+    st.textContent = ok + ' noté' + (ok > 1 ? 's' : '') + ' · ' + (none + flag) + ' sauté' + (none + flag > 1 ? 's' : '') + (bad ? ' · ' + bad + ' à corriger' : '');
+  }
+  return { rows: rows, bad: bad, ok: ok };
+}
+
+$('fcalc').addEventListener('click', function () { var r = fCalcAll(true); if (r && r.bad) toast('Corrigez les performances non valides'); });
+$('fcls').addEventListener('change', function () { FS.cur.cls = $('fcls').value; FS.cur.ep = 0; fSave(); fFill(); fRender(); });
+$('fep').addEventListener('change', function () { FS.cur.ep = +$('fep').value; fSave(); fRender(); });
+['etab', 'annee', 'prof', 'matiere', 'titre'].forEach(function (k) {
+  $('fe_' + k).addEventListener('input', function () { FS.entete[k] = $('fe_' + k).value; fSave(); });
+});
+twoTap($('fclear'), 'Confirmer : effacer', function () { delete FS.perfs[fKey()]; fSave(); fRender(); toast('Performances effacées'); });
+twoTap($('fdel'), 'Confirmer : supprimer', function () {
+  var c = fCls(); if (!c) return;
+  FS.classes = FS.classes.filter(function (x) { return x.id !== c.id; });
+  Object.keys(FS.perfs).forEach(function (k) { if (k.indexOf(c.id + '|') === 0) delete FS.perfs[k]; });
+  FS.cur = { cls: '', ep: 0 }; fSave(); fFill(); fRender(); toast('Classe supprimée');
+});
+
+/* ---- Listes : import et ajout ---- */
+function fUpsert(c) {
+  var done = false;
+  for (var i = 0; i < FS.classes.length; i++) if (FS.classes[i].id === c.id) { FS.classes[i] = c; done = true; }
+  if (!done) FS.classes.push(c);
+}
+$('fimport').addEventListener('click', function () { $('ffile').click(); });
+$('ffile').addEventListener('change', function () {
+  var f = $('ffile').files && $('ffile').files[0]; if (!f) return;
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var d = JSON.parse(String(rd.result).replace(/^\uFEFF/, ''));
+      if (!d || !Array.isArray(d.classes)) throw new Error('format');
+      var n = 0;
+      d.classes.forEach(function (c) { if (fValid(c)) { fUpsert(c); n++; } });
+      if (!n) throw new Error('vide');
+      if (d.entete) for (var k in d.entete) if (typeof d.entete[k] === 'string' && d.entete[k]) FS.entete[k] = d.entete[k];
+      FS.cur = { cls: FS.classes[0].id, ep: 0 }; fSave(); fFill(); fRender();
+      toast(n + ' classe' + (n > 1 ? 's' : '') + ' importée' + (n > 1 ? 's' : ''), 3200);
+    } catch (e) { toast("Fichier non reconnu. Choisissez le fichier de listes que l'on vous a remis.", 4500); }
+    $('ffile').value = '';
+  };
+  rd.readAsText(f);
+});
+$('fpastebtn').addEventListener('click', function () { var b = $('fpaste'); b.hidden = !b.hidden; });
+function fFillPasteClasses() {
+  var a = AGES[$('fp_niv').value];
+  $('fp_cl').innerHTML = a.map(function (x, i) { return '<option value="' + i + '">' + x + '</option>'; }).join('');
+}
+$('fp_niv').addEventListener('change', fFillPasteClasses);
+$('fp_add').addEventListener('click', function () {
+  var nom = $('fp_nom').value.trim();
+  if (!nom) { toast('Écrivez le nom de la classe'); return; }
+  var eleves = [], bad = 0;
+  $('fp_txt').value.split(/\r?\n/).forEach(function (line) {
+    line = line.replace(/^\s*\d+\s*[.)\-]?\s+/, '').trim();
+    if (!line) return;
+    var m = line.match(/^(.*?)[\s;,\t]+([FfMmGg])$/);
+    if (!m || !m[1].trim()) { bad++; return; }
+    eleves.push([m[1].trim().replace(/\s+/g, ' '), /f/i.test(m[2]) ? 'F' : 'M']);
+  });
+  if (!eleves.length) { toast('Aucun élève lu. Un élève par ligne : NOM Prénoms, puis F ou M.', 4500); return; }
+  var id = 'c' + Date.now().toString(36);
+  for (var i = 0; i < FS.classes.length; i++) if (FS.classes[i].nom === nom) id = FS.classes[i].id;
+  fUpsert({ id: id, nom: nom, niveau: $('fp_niv').value, classe: $('fp_cl').value, eleves: eleves });
+  FS.cur = { cls: id, ep: 0 }; fSave(); fFill(); fRender();
+  $('fp_txt').value = ''; $('fpaste').hidden = true;
+  toast(eleves.length + ' élèves ajoutés' + (bad ? ' (' + bad + ' ligne(s) ignorée(s))' : ''), 3500);
+});
+
+/* ---- Export Word et PDF ---- */
+var HEAD3 = ['N°', 'Nom et prénom(s)', 'Sexe', 'Perf. 1', 'Perf. 2', 'Perf. 3', 'Meilleure perf.', 'Note /20'];
+var HEAD1 = ['N°', 'Nom et prénom(s)', 'Sexe', 'Performance', 'Note /20'];
+function fRows(cls, res) {
+  var g = fGroups(cls.niveau)[+FS.cur.ep], P = FS.perfs[fKey()] || {}, n = fN();
+  return cls.eleves.map(function (e, i) {
+    var r = res.rows[i], kind = kindOf(g[e[1]]), pv = P[i] || ['', '', ''];
+    var ps = pv.map(function (x) { x = String(x || '').trim(); return x === '' ? '' : (kind === 'min' || /^[a-z]/i.test(x) ? x : x.replace('.', ',')); });
+    if (n === 1) {
+      if (r.st === 'ok') return [String(i + 1), e[0], e[1], r.best, String(r.note)];
+      if (r.st === 'flag') return [String(i + 1), e[0], e[1], r.txt, '-'];
+      return [String(i + 1), e[0], e[1], '-', '-'];
+    }
+    if (r.st === 'ok') return [String(i + 1), e[0], e[1], ps[0], ps[1], ps[2], r.best, String(r.note)];
+    if (r.st === 'flag') return [String(i + 1), e[0], e[1], '', '', '', r.txt, '-'];
+    return [String(i + 1), e[0], e[1], '', '', '', '-', '-'];
+  });
+}
+function fMeta(cls) {
+  var g = fGroups(cls.niveau)[+FS.cur.ep], en = FS.entete;
+  return { etab: en.etab, titre: en.titre || 'RELEVÉ DES PERFORMANCES ET NOTES', annee: en.annee, classe: cls.nom, prof: en.prof, matiere: en.matiere, epreuve: g.label };
+}
+function docxFiche(m, rows) {
+  var n = fN(), HEADF = n === 1 ? HEAD1 : HEAD3, W = n === 1 ? [500, 4300, 700, 2200, 1938] : [500, 2700, 600, 900, 900, 900, 1700, 1438], LAST = HEADF.length - 1;
+  function para(text, o) {
+    o = o || {};
+    return '<w:p><w:pPr><w:spacing w:before="0" w:after="' + (o.after == null ? 60 : o.after) + '"/><w:jc w:val="' + (o.center ? 'center' : 'left') + '"/></w:pPr>' +
+      '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (o.bold ? '<w:b/>' : '') + '<w:sz w:val="' + (o.size || 22) + '"/></w:rPr><w:t xml:space="preserve">' + xesc(text) + '</w:t></w:r></w:p>';
+  }
+  function cell(text, i, head) {
+    return '<w:tc><w:tcPr><w:tcW w:w="' + W[i] + '" w:type="dxa"/>' + (head ? '<w:shd w:val="clear" w:color="auto" w:fill="D9E2F3"/>' : '') + '<w:vAlign w:val="center"/></w:tcPr>' +
+      para(text, { center: i !== 1, bold: head || i === LAST, size: 18, after: 0 }) + '</w:tc>';
+  }
+  var trs = '<w:tr><w:trPr><w:tblHeader/></w:trPr>' + HEADF.map(function (h, i) { return cell(h, i, true); }).join('') + '</w:tr>';
+  rows.forEach(function (r) { trs += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + r.map(function (t, i) { return cell(t, i, false); }).join('') + '</w:tr>'; });
+  var b = '<w:top w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:left w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:right w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideH w:val="single" w:sz="4" w:space="0" w:color="808080"/><w:insideV w:val="single" w:sz="4" w:space="0" w:color="808080"/>';
+  var tbl = '<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>' + b + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+    W.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join('') + '</w:tblGrid>' + trs + '</w:tbl>';
+  var line2 = ['Classe : ' + m.classe, m.prof ? 'Professeur : ' + m.prof : '', m.matiere ? 'Matière : ' + m.matiere : ''].filter(Boolean).join('     ');
+  var body = (m.etab ? para(m.etab, { bold: true, size: 20, after: 60 }) : '') +
+    para(m.titre, { bold: true, center: true, size: 26, after: 100 }) +
+    (m.annee ? para('Année scolaire : ' + m.annee, { center: true, after: 60 }) : '') +
+    para(line2, { bold: true, after: 40 }) + para('Épreuve : ' + m.epreuve, { bold: true, after: 140 }) + tbl +
+    '<w:p/><w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1134" w:bottom="1000" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+  var enc = new TextEncoder();
+  var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '</w:body></w:document>';
+  var types = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  return makeZip([
+    { name: '[Content_Types].xml', data: enc.encode(types) },
+    { name: '_rels/.rels', data: enc.encode(rels) },
+    { name: 'word/document.xml', data: enc.encode(doc) }
+  ]);
+}
+function pdfFiche(m, rows) {
+  var n = fN(), HEADF = n === 1 ? HEAD1 : HEAD3, PW = 595, PH = 842, M = 40, RH = 17, COLS = n === 1 ? [30, 250, 36, 110, 89] : [24, 168, 26, 46, 46, 46, 86, 73], CW = 4.9, LAST = COLS.length - 1;
+  var pages = [], first = true, idx = 0;
+  function cut(t, w) { var max = Math.floor((w - 4) / CW); return t.length > max ? t.slice(0, max - 1) + '.' : t; }
+  function rowOps(y, cells, head) {
+    var ops = '', x = M;
+    if (head) ops += '0.85 0.89 0.95 rg ' + M + ' ' + (y - RH) + ' ' + COLS.reduce(function (a, b) { return a + b; }, 0) + ' ' + RH + ' re f 0 g\n';
+    cells.forEach(function (t, i) {
+      ops += '0.5 w 0.5 G ' + x + ' ' + (y - RH) + ' ' + COLS[i] + ' ' + RH + ' re S\n';
+      var txt = cut(t, COLS[i]), tw = txt.length * CW, tx = i === 1 ? x + 4 : x + Math.max(2, (COLS[i] - tw) / 2);
+      ops += 'BT /' + (head || i === LAST ? 'F2' : 'F1') + ' 9 Tf ' + tx.toFixed(1) + ' ' + (y - RH + 5) + ' Td (' + pesc(txt) + ') Tj ET\n';
+      x += COLS[i];
+    });
+    return ops;
+  }
+  while (first || idx < rows.length) {
+    var ops = '', y = PH - M;
+    if (first) {
+      if (m.etab) { ops += 'BT /F2 10 Tf ' + M + ' ' + (y - 10) + ' Td (' + pesc(m.etab) + ') Tj ET\n'; y -= 20; }
+      var tt = m.titre, tw = tt.length * 7.6;
+      ops += 'BT /F2 13 Tf ' + Math.max(M, (PW - tw) / 2).toFixed(1) + ' ' + (y - 12) + ' Td (' + pesc(tt) + ') Tj ET\n'; y -= 26;
+      if (m.annee) { ops += 'BT /F1 10 Tf ' + ((PW - ('Annee scolaire : ' + m.annee).length * 5) / 2).toFixed(1) + ' ' + (y - 10) + ' Td (' + pesc('Année scolaire : ' + m.annee) + ') Tj ET\n'; y -= 18; }
+      var l2 = ['Classe : ' + m.classe, m.prof ? 'Professeur : ' + m.prof : '', m.matiere ? 'Matière : ' + m.matiere : ''].filter(Boolean).join('      ');
+      ops += 'BT /F2 10 Tf ' + M + ' ' + (y - 10) + ' Td (' + pesc(l2) + ') Tj ET\n'; y -= 16;
+      ops += 'BT /F2 10 Tf ' + M + ' ' + (y - 10) + ' Td (' + pesc('Épreuve : ' + m.epreuve) + ') Tj ET\n'; y -= 22;
+      first = false;
+    }
+    ops += rowOps(y, HEADF, true); y -= RH;
+    while (idx < rows.length && y - RH >= M) { ops += rowOps(y, rows[idx], false); y -= RH; idx++; }
+    pages.push(ops);
+    if (idx >= rows.length) break;
+  }
+  var objs = [], n = 0;
+  function add(s) { objs.push(s); return ++n; }
+  add('<< /Type /Catalog /Pages 2 0 R >>');
+  add('PAGES');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  var kids = [];
+  pages.forEach(function (ops) {
+    var cid = n + 2;
+    kids.push(add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + PW + ' ' + PH + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + cid + ' 0 R >>'));
+    add('<< /Length ' + ops.length + ' >>\nstream\n' + ops + 'endstream');
+  });
+  objs[1] = '<< /Type /Pages /Kids [' + kids.map(function (k) { return k + ' 0 R'; }).join(' ') + '] /Count ' + kids.length + ' >>';
+  var out = '%PDF-1.4\n', offs = [];
+  objs.forEach(function (o, i) { offs.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+  var xr = out.length;
+  out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n';
+  offs.forEach(function (o) { out += ('0000000000' + o).slice(-10) + ' 00000 n \n'; });
+  out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF';
+  var b = new Uint8Array(out.length);
+  for (var i = 0; i < out.length; i++) b[i] = out.charCodeAt(i) & 255;
+  return b;
+}
+function fFileName(cls, ext) {
+  var g = fGroups(cls.niveau)[+FS.cur.ep];
+  var base = ('Fiche ' + cls.nom + ' ' + g.label).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^0-9A-Za-z _.-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return base.slice(0, 80) + '.' + ext;
+}
+function fExport(kind) {
+  var cls = fCls(); if (!cls) return;
+  var res = fCalcAll(true);
+  if (res.bad) { toast('Corrigez les performances non valides avant d\'enregistrer', 3800); return; }
+  var rows = fRows(cls, res), m = fMeta(cls);
+  if (kind === 'doc') deliver(docxFiche(m, rows), fFileName(cls, 'docx'), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  else deliver(pdfFiche(m, rows), fFileName(cls, 'pdf'), 'application/pdf');
+}
+$('fword').addEventListener('click', function () { fExport('doc'); });
+$('fpdf').addEventListener('click', function () { fExport('pdf'); });
+
+/* ---- Onglets ---- */
+function setMode(m) {
+  var f = m === 'fiche';
+  $('calcMain').hidden = f; $('ficheMain').hidden = !f;
+  document.querySelectorAll('#tabs button').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.m === m) ? 'true' : 'false'); });
+  
+}
+document.querySelectorAll('#tabs button').forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.m); }); });
+
+fLoad(); fFillPasteClasses(); fFill(); fRender();
+setMode('fiche');
+
+</script>
+
+
+<div id="lock"><div class="box">
+  <h2 id="lt"></h2>
+  <p id="lm" style="font-size:14px;color:#445;margin:0"></p>
+  <div id="cbox">
+    <input id="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="err" id="err"></div>
+    <button class="btn" id="act">Activer</button>
+  </div>
+  <button class="btn" id="retry" style="display:none">Réessayer</button>
+  <p style="font-size:12px;color:#667;margin:12px 0 0">Pour obtenir un code : Orange Money 64590931<br>HIEN A LANDRY</p>
+  <button class="x" id="close" style="display:none">Fermer</button>
+</div></div>
+<script>
+(function(){
+"use strict";
+var CFG={url:"https://weiuzyvrvppwhridfiit.supabase.co",key:"sb_publishable_fGT2X_4YUYmF3KrN3AjUcQ_gf7Bgem3"};
+var L=function(id){return document.getElementById(id);};
+var AL="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var norm=function(r){return r.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");};
+var fmt=function(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+var ST={mode:"loading",left:0,exp:null,unl:false},pending=0,manual=false,busy=false,tick=0;
+var dev="";try{dev=localStorage.getItem("eps_dev_fiche")||"";}catch(e){}
+if(!dev){
+  dev=Array.from(crypto.getRandomValues(new Uint8Array(20))).map(function(b){return AL[b%32];}).join("");
+  try{localStorage.setItem("eps_dev_fiche",dev);}catch(e){}
+}
+async function rpc(fn,body){
+  var r=await fetch(CFG.url+"/rest/v1/rpc/"+fn,{method:"POST",
+    headers:Object.assign({"Content-Type":"application/json",apikey:CFG.key},CFG.key.indexOf("eyJ")===0?{Authorization:"Bearer "+CFG.key}:{}),
+    body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("http "+r.status);
+  return r.json();
+}
+async function sync(){
+  if(busy)return;
+  busy=true;
+  var add=Math.min(pending,120);
+  try{
+    var j=await rpc("app_status_fiche",{p_device:dev,p_add:add});
+    pending-=add;
+    ST={mode:j.mode,left:j.left||0,exp:j.exp||null,unl:!!j.unl};
+  }catch(e){ST.mode="offline";}
+  busy=false;refresh();
+}
+function show(t,m,codeBox,retry,closable){
+  L("lt").textContent=t;L("lm").textContent=m;
+  L("cbox").style.display=codeBox?"":"none";
+  L("retry").style.display=retry?"":"none";
+  L("close").style.display=closable?"":"none";
+  L("lock").style.display="flex";
+}
+function refresh(){
+  var m=ST.mode,st=L("stxt");
+  L("sbtn").style.display=m==="trial"?"":"none";
+  if(m==="ok"){
+    st.textContent=ST.unl?"Accès illimité ✔":"Accès valide jusqu'au "+new Date(ST.exp).toLocaleDateString("fr-FR");
+    L("lock").style.display="none";return;
+  }
+  if(m==="trial"){
+    st.textContent="Essai gratuit : "+fmt(ST.left)+" restantes";
+    if(manual)show("Entrer un code","Un code ne fonctionne que sur un seul téléphone.",true,false,true);
+    else L("lock").style.display="none";
+    return;
+  }
+  if(m==="expired"){st.textContent="Accès expiré";show("Accès expiré","Contactez le concepteur pour obtenir un nouveau code.",true,false,false);return;}
+  if(m==="locked"){st.textContent="Essai terminé";show("Essai gratuit terminé","Entrez votre code d'accès pour continuer.",true,false,false);return;}
+  if(m==="offline"){st.textContent="Hors connexion";show("Connexion Internet requise","Cette application fonctionne uniquement avec Internet. Activez vos données mobiles ou le Wi-Fi.",false,true,false);return;}
+  st.textContent="Chargement…";show("Chargement…","",false,false,false);
+}
+L("act").onclick=async function(){
+  var e=L("err"),b=L("act");
+  e.textContent="";b.disabled=true;
+  try{
+    var j=await rpc("activate_code_fiche",{p_code:L("code").value,p_device:dev});
+    if(!j.ok){e.textContent=j.msg||"Code refusé.";}
+    else{
+      manual=false;L("code").value="";
+      await sync();
+      if(ST.mode!=="ok"&&ST.mode!=="offline")e.textContent="Ce code n'est plus valable.";
+    }
+  }catch(x){e.textContent="Connexion Internet requise.";}
+  b.disabled=false;
+};
+L("retry").onclick=sync;
+L("sbtn").onclick=function(){manual=true;refresh();};
+L("close").onclick=function(){manual=false;refresh();};
+L("code").addEventListener("input",function(){
+  var v=norm(this.value).slice(0,16);this.value=v.replace(/(.{4})(?=.)/g,"$1-");
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)sync();});
+window.addEventListener("online",sync);
+setInterval(function(){
+  tick++;
+  if(!document.hidden&&ST.mode==="trial"){
+    pending++;ST.left=Math.max(0,ST.left-1);
+    if(ST.left===0)sync();
+  }
+  if(tick%15===0)sync();
+  refresh();
+},1000);
+refresh();sync();
+})();
+</script>
+
+</body></html>
